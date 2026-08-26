@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "guides": {
+    "zh-CN": {
+      "source": "docs/guide/zh-CN/ai-collaboration-method.md",
+      "pdf": "docs/guide/zh-CN/ai-collaboration-method.pdf",
+      "guide_version": "1.0.0",
+      "section_count": 8,
+      "source_sha256": "6d2560c2bf970d3c20b2a7ecf479a11a607249316663c72a7bfb486e38679982"
+    },
+    "en": {
+      "source": "docs/guide/en/ai-collaboration-method.md",
+      "pdf": "docs/guide/en/ai-collaboration-method.pdf",
+      "guide_version": "1.0.0",
+      "section_count": 8,
+      "source_sha256": "50adf7203bbefc01d9ce6f0b9f3e012db34298c33be5defbec91f9237af89215"
+    }
+  }
+}

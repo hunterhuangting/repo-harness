@@ -1,0 +1,36 @@
+name: Guide validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install CJK fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - name: Install dependencies
+        run: npm ci
+      - name: Verify committed guide manifest
+        run: npm run verify
+      - name: Verify paired guide changes
+        if: github.event_name == 'pull_request'
+        run: |
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" > changed-files.txt
+          npm run verify:guide-changes -- changed-files.txt
+      - name: Render bilingual PDFs
+        run: npm run build:guides
+      - name: Ensure guide metadata was committed
+        run: git diff --exit-code -- docs/guide/guide-manifest.json

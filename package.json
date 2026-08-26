@@ -1,0 +1,15 @@
+{
+  "name": "ai-collaboration-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A reusable AI collaboration repository template and bilingual guide.",
+  "scripts": {
+    "build:guides": "node scripts/build-guides.mjs",
+    "verify:guide-changes": "node scripts/verify-guide-change-set.mjs",
+    "verify:guides": "node scripts/verify-guides.mjs",
+    "verify": "bash scripts/verify-repository.sh && npm run verify:guides"
+  },
+  "devDependencies": {
+    "md-to-pdf": "5.2.4"
+  }
+}
