@@ -22,8 +22,9 @@ Read root and nearest `AGENTS.md`, affected `docs/` files, existing source-of-tr
 1. Identify the single authoritative location for each fact; link to it instead of duplicating it.
 2. Record only verified facts. Mark an unknown with its owner or source rather than guessing.
 3. Follow `docs/document-format.md` when it exists.
-4. If bilingual maintenance is enabled, update the paired document and terminology in the same change.
-5. Check links, commands, paths, code blocks, and generated-source relationships.
+4. If bilingual synchronization is enabled, update sibling `foo.md`, `foo.zh.md`, `foo.i18n.yaml`, and `docs/i18n/terminology.md` in the same change.
+5. Keep paired headings, lists, tables, semantic link targets, and code blocks including comments aligned. Translate link text only.
+6. Check links, commands, paths, code blocks, and generated-source relationships.
 
 ## Outputs and acceptance
 

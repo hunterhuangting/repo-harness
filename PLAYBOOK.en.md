@@ -14,7 +14,7 @@ Read repository rules, documentation, build/test configuration, CI, and Git stat
 
 In workspace or branch PR mode, create or merge a short `AGENTS.md`, factual architecture/development/document-format documentation, decision-record rules, `scripts/verify-ai-harness.sh`, and the four paired Skills: `documentation-standards`, `pre-change-check`, `code-review`, and `decision-archival`.
 
-Every Skill has an English `SKILL.md` and Chinese `SKILL.zh-CN.md`. Keep commands, paths, identifiers, API/event names, configuration keys, protocol values, versions, code blocks, filenames, and link destinations unchanged.
+Every Skill has an English `SKILL.md` and Chinese `SKILL.zh-CN.md`. When sustained bilingual readers, maintainers, and reviewers exist, enable the optional i18n bundle: each in-scope document becomes sibling `foo.md`, `foo.zh.md`, and `foo.i18n.yaml` files of equal authority. The YAML record stores the last reviewer-confirmed Git blob hashes. Routine changes update both documents, terminology, and the record; use `translate-docs` only for full or broad retranslation. Keep commands, paths, identifiers, API/event names, configuration keys, protocol values, versions, code blocks including comments, filenames, and link destinations unchanged; translate link text only.
 
 ## Decisions and handoff
 

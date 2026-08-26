@@ -41,4 +41,13 @@ for skill in $required_skills; do
   done
 done
 
+if [ -e docs/i18n/README.md ]; then
+  [ -f docs/i18n/translation-rules.md ] || { printf 'Missing i18n translation rules.\n' >&2; exit 1; }
+  [ -f docs/i18n/terminology.md ] || { printf 'Missing i18n terminology.\n' >&2; exit 1; }
+  [ -f scripts/verify-i18n-pair.sh ] || { printf 'Missing i18n pair verifier.\n' >&2; exit 1; }
+  [ -f .agents/skills/translate-docs/SKILL.md ] || { printf 'Missing translate-docs Skill.\n' >&2; exit 1; }
+  [ -f .agents/skills/translate-docs/SKILL.zh-CN.md ] || { printf 'Missing Chinese translate-docs Skill.\n' >&2; exit 1; }
+  sh scripts/verify-i18n-pair.sh --all
+fi
+
 printf 'AI collaboration Harness structure check passed.\n'

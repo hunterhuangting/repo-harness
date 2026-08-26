@@ -21,7 +21,7 @@ Read the change summary, diff or file list, relevant `AGENTS.md` and docs, relat
 
 1. Compare the delivered change with the approved mode and stated scope.
 2. Check for unintended business, dependency, deployment, CI, secret, ignored-file, or generated-output changes.
-3. Verify relevant documentation, bilingual pairs, and decision records are updated when required.
+3. If bilingual synchronization is enabled, verify each changed document has `foo.md`, `foo.zh.md`, and `foo.i18n.yaml`, terminology is updated, and the pair verifier passed. Verify decision records are updated when required.
 4. Evaluate validation evidence and distinguish passed, skipped, and unverified checks.
 5. Report blocking findings first, then risks and follow-ups.
 

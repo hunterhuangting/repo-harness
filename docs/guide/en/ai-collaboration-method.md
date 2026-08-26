@@ -45,9 +45,9 @@ For every command that cannot run, record the command, reason, and residual risk
 
 ## Documentation and Bilingual Governance
 
-Keep root rules short and separate architecture facts, development commands, and historical decisions. Maintain bilingual content only when long-term readers, maintainers, and reviewers exist; update paired documents, terminology, and status records in the same change.
+Keep root rules short and separate architecture facts, development commands, and historical decisions. Enable bilingual content only when sustained Chinese and English readers, maintainers, and reviewers exist. Each in-scope document then uses sibling `foo.md`, `foo.zh.md`, and `foo.i18n.yaml` files of equal authority; the YAML is the source of truth for synchronization status. Routine changes update both languages, terminology, and the record in one change. Use an explicit translation Skill only for full or broad retranslation; do not create these files or checks otherwise.
 
-Keep commands, paths, identifiers, API/event names, configuration keys, protocol values, versions, and code blocks unchanged. If a term is uncertain, retain English and mark it pending rather than inventing a translation.
+Keep commands, flags, paths, identifiers, API/event names, configuration keys, protocol values, versions, and code blocks including comments unchanged. Keep link targets unchanged and translate link text only. For an unlisted term, cite a reliable existing Chinese technical source; without one, retain English and list it as pending rather than inventing a translation.
 
 ## Delivery and Adoption Checklist
 

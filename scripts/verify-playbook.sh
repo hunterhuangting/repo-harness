@@ -10,8 +10,12 @@ docs/document-format.md
 docs/document-format.en.md
 templates/target-root/AGENTS.md
 templates/target-root/scripts/verify-ai-harness.sh
+templates/i18n/docs/i18n/README.md
+templates/i18n/docs/i18n/translation-rules.md
+templates/i18n/docs/i18n/terminology.md
+templates/i18n/scripts/verify-i18n-pair.sh
 "
-required_skills="documentation-standards pre-change-check code-review decision-archival"
+required_skills="documentation-standards pre-change-check code-review decision-archival translate-docs"
 
 for path in $required_files; do
   if [ ! -f "$path" ]; then

@@ -46,9 +46,11 @@
 
 ## 文档、翻译与决策
 
-默认用中文维护项目事实。只有开发者确认存在持续英文读者、维护者和审核责任时，才创建中英文配对文档、术语表和同步校验。
+默认用中文维护项目事实。开发者确认存在持续中英文读者、维护者和评审责任时，启用中英文文档同步：从 `templates/i18n/` 复制 `docs/i18n/`、`scripts/verify-i18n-pair.sh` 与 `translate-docs` Skill，并将纳入范围的每份文档改为同级三件套：英文 `foo.md`、中文 `foo.zh.md`、同步记录 `foo.i18n.yaml`。
 
-不可翻译元素必须保持原样：命令、路径、标识符、API/事件名、配置键、协议值、版本号、代码块、文件名和链接目标。具体格式见 [docs/document-format.md](docs/document-format.md)。
+两种语言同等权威；任一语言均可先写，另一种语言在同次变更补齐。`foo.i18n.yaml` 记录两侧最后一次人工确认同步时的 Git blob hash，是同步状态的权威来源。日常改动直接更新配对语言、`docs/i18n/terminology.md` 与 YAML；仅全量翻译或大范围重译时显式调用 `translate-docs` Skill。未启用双语时，不创建上述文件、Skill 或检查。
+
+不可翻译元素必须保持原样：命令、参数、路径、标识符、API/事件名、配置键、协议值、版本号、代码块（包括注释）、文件名和链接目标。链接只翻译文字。具体格式见 [docs/document-format.md](docs/document-format.md)。
 
 非平凡变更是会改变行为、架构、跨模块约定、共享配置、工具流程、测试策略、数据/配置格式或决策理由的变更。它必须在 `.agents/notes/` 中创建或更新 Note：阶段为 `proposed`、`implemented`、`rejected` 或 `archived`；类型为 `architecture`、`feature`、`bug-fix`、`simplification`、`process` 或 `testing`。
 
